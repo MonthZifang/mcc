@@ -1,0 +1,62 @@
+# MCC (Minecraft Console Client) - two bots on 124.225.88.24:58888
+# restart: "no" = containers do NOT auto-start on crash.
+services:
+  yzfbot1:
+    image: mcc:latest
+    container_name: mcc-yzfbot1
+    restart: "no"
+    stdin_open: true
+    tty: true
+    ports:
+      - "127.0.0.1:33333:33333"
+    volumes:
+      - ./yzfbot1:/opt/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+
+  yzfbot2:
+    image: mcc:latest
+    container_name: mcc-yzfbot2
+    restart: "no"
+    stdin_open: true
+    tty: true
+    ports:
+      - "127.0.0.1:33334:33334"
+    volumes:
+      - ./yzfbot2:/opt/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+
+  yzf:
+    image: mcc:latest
+    container_name: mcc-yzf
+    restart: "no"
+    stdin_open: true
+    tty: true
+    ports:
+      - "127.0.0.1:33335:33335"
+    volumes:
+      - ./yzf:/opt/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+
+  monthzifang:
+    image: mcc:latest
+    container_name: mcc-monthzifang
+    restart: "no"
+    stdin_open: true
+    tty: true
+    ports:
+      - "127.0.0.1:33336:33336"
+    volumes:
+      - ./monthzifang:/opt/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
